@@ -66,7 +66,7 @@ func (t *Timezones) Dump() ([]byte, error) {
 
 func (t *Timezones) convert(q string, m []string) ([]string, error) {
 	// Timestamp, zone to convert from, zone to convert to.
-	ts, fromGeo, toGeo := m[1], m[2], m[3]
+	ts, fromGeo, toGeo := strings.ToUpper(m[1]), m[2], m[3]
 
 	// Get one or more from->to time.Location zones.
 	fromLocs := t.geo.Query(fromGeo)
